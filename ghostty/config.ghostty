@@ -1,0 +1,8 @@
+surface-tab-bar-font-size = 11
+theme = Catppuccin Macchiato
+background-opacity = 0.8
+background-blur = 10
+background-opacity-cells = true
+font-family = DepartureMono Nerd Font Mono
+command = /opt/homebrew/bin/fish
+custom-shader = shaders/cursor_tail.glsl

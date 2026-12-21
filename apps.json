@@ -1,61 +1,89 @@
-[
-    "hyprland",
-    "rofi",
-    "rofimoji",
-    "eww",
-    "awww",
-    "wallust",
+"settings": {
+  "manager_priority": [
+    "brew",
+    "pacman",
+    "apt",
+    "nix",
+    "gentoo"
+  ],
+  "brew_backup_enabled": true,
+  "aur_enabled": true,
+  "aur_helper_priority": ["paru", "yay"],
+  "flatpak_enabled": true,
+  "flatpak_remote": "flathub",
+  "flatpak_remote_url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
+  "move_configs": true,
+  "preserve_existing": true,
+  "install_lazyvim": true,
+  "lazyvim_url": "https://github.com/LazyVim/starter",
+  "config_dir": "~/.config"
+},
 
-    "fprintd",
-    "iwd",
-    "wl-clipboard",
+"managers": {
+  "brew": {
+    "command": "brew",
+    "install_command": "install",
+    "flags": ["--formula"],
+    "sudo": false
+  },
 
-    "tree-sitter",
-    "neovim",
-    "wget",
+  "apt": {
+    "command": "apt-get",
+    "install_command": "install",
+    "flags": ["-y"],
+    "sudo": true
+  },
 
-    "blender",
-    "godot",
-    "krita",
-    "libresprite",
-    "obs",
+  "pacman": {
+    "command": "pacman",
+    "install_command": "-S",
+    "flags": ["--needed", "--noconfirm"],
+    "sudo": true
+  },
 
-    "kitty",
-    "fish",
-    "oh-my-posh",
+  "nix": {
+    "command": "nix",
+    "install_command": "profile install",
+    "flags": [],
+    "sudo": false,
+    "package_prefix": "nixpkgs#"
+  },
 
-    "librewolf",
-    "pywalfox-native",
-    "nnn",
-    "bluetui",
-    "impala",
-    "iw",
-    "meli",
-    "pass",
-    "passepartui",
-    "numbat",
-    "flameshot",
+  "gentoo": {
+    "command": "emerge",
+    "install_command": "",
+    "flags": ["--ask=n"],
+    "sudo": true
+  }
+},
 
-    "fastfetch",
-    "git",
-    "gh",
-    "codeberg-cli",
-    "openssh",
-    "ffmpeg",
-    "unzip",
-    "playerctl",
+"package_overrides": {
+  "brew": {
+    "obs": "obs",
+    "openssh": "openssh",
+    "codeberg-cli": "tea",
+    "gh": "gh",
+    "neovim": "neovim",
+    "python3": "python",
+    "lua": "lua",
+    "cargo": "rust",
+    "oh-my-posh": "oh-my-posh",
+    "librewolf": "librewolf",
+    "prismlauncher": "prismlauncher"
+  }
+},
 
-    "cargo",
-    "python3",
-    "lua",
-
-    "gh-dash",
-    "tea-dash",
-    "lazygit",
-    "btop",
-    "cursor-cli",
-
-    "steam",
-    "ckan",
-    "prismlauncher"
-]
+"brew": {
+  "casks": {
+    "blender": "blender",
+    "godot": "godot",
+    "krita": "krita",
+    "obs": "obs",
+    "libresprite": "libresprite",
+    "kitty": "kitty",
+    "librewolf": "librewolf",
+    "steam": "steam",
+    "prismlauncher": "prismlauncher"
+  },
+  "cask_flags": ["--cask"]
+}
