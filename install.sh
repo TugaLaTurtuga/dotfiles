@@ -63,18 +63,49 @@ setting() {
 # ============================================================
 
 detect_pm() {
-    if command -v pacman &>/dev/null; then
-        echo "pacman"
-    elif command -v apt-get &>/dev/null; then
-        echo "apt"
-    elif command -v nix &>/dev/null; then
-        echo "nix"
-    elif command -v emerge &>/dev/null; then
-        echo "gentoo"
-    else
-        echo "unknown"
-    fi
+    json_array ".settings.manager_priority"
+
+    for manager in "${RESULT[@]}"; do
+        case "$manager" in
+            apt)
+                command -v apt-get &>/dev/null && {
+                    echo "apt"
+                    return
+                }
+                ;;
+            pacman)
+                command -v pacman &>/dev/null && {
+                    echo "pacman"
+                    return
+                }
+                ;;
+            nix)
+                command -v nix &>/dev/null && {
+                    echo "nix"
+                    return
+                }
+                ;;
+            gentoo)
+                command -v emerge &>/dev/null && {
+                    echo "gentoo"
+                    return
+                }
+                ;;
+            brew)
+                command -v brew &>/dev/null && {
+                    echo "brew"
+                    return
+                }
+                ;;
+        esac
+    done
+
+    echo "unknown"
 }
+
+PM="$(detect_pm)"
+
+log "Primary package manager: $PM"
 
 PM="$(detect_pm)"
 
@@ -181,6 +212,43 @@ install_native() {
 }
 
 # ============================================================
+# Homebrew backup
+# ============================================================
+
+install_brew_backup() {
+    local app="$1"
+    local package
+    local cask
+
+    [[ "$(setting brew_backup_enabled)" == "true" ]] || return 1
+
+    command -v brew &>/dev/null || return 1
+
+    # Don't retry Homebrew if it is already the primary manager.
+    [[ "$PM" != "brew" ]] || return 1
+
+    package="$(json ".package_overrides.brew[\"$app\"] // \"$app\"")"
+
+    log "Trying Homebrew formula: $package"
+
+    if brew install --formula "$package"; then
+        return 0
+    fi
+
+    # Try configured cask if formula installation fails.
+    cask="$(json ".brew.casks[\"$app\"] // empty")"
+
+    [[ -n "$cask" ]] || return 1
+
+    log "Trying Homebrew cask: $cask"
+
+    json_array ".brew.cask_flags // [\"--cask\"]"
+    local flags=("${RESULT[@]}")
+
+    brew install "${flags[@]}" "$cask"
+}
+
+# ============================================================
 # AUR
 # ============================================================
 
@@ -249,38 +317,38 @@ install_flatpak() {
     flatpak install "${flags[@]}" "$remote" "$id"
 }
 
-# ============================================================
-# Application installer
-# ============================================================
-
 install_app() {
     local app="$1"
 
     echo
     log "Installing $app..."
 
-    # Native package manager.
     if install_native "$app"; then
         INSTALLED+=("$app")
-        ok "$app installed natively."
+        ok "$app installed through $PM."
         return
     fi
 
-    # AUR fallback.
     if install_aur "$app"; then
         INSTALLED+=("$app")
         ok "$app installed through AUR."
         return
     fi
 
-    # Flatpak fallback.
+    # Backups
+    
+    if install_brew_backup "$app"; then
+        INSTALLED+=("$app")
+        ok "$app installed through Homebrew."
+        return
+    fi
+
     if install_flatpak "$app"; then
         INSTALLED+=("$app")
         ok "$app installed through Flatpak."
         return
     fi
 
-    # Custom installer.
     if install_custom "$app"; then
         INSTALLED+=("$app")
         ok "$app installed through custom command."
@@ -334,32 +402,6 @@ move_configs() {
     )
 }
 
-# ============================================================
-# LazyVim
-# ============================================================
-
-install_lazyvim() {
-    [[ "$(setting install_lazyvim)" == "true" ]] || return
-
-    local target="$CONFIG_DIR/nvim"
-    local url
-
-    url="$(setting lazyvim_url)"
-
-    if [[ -e "$target" || -L "$target" ]]; then
-        warn "Neovim config already exists. Skipping LazyVim."
-        return
-    fi
-
-    log "Installing LazyVim..."
-
-    git clone "$url" "$target" || {
-        err "LazyVim clone failed."
-        return 1
-    }
-
-    ok "LazyVim installed."
-}
 
 # ============================================================
 # Summary
@@ -399,6 +441,5 @@ for app in "${APPS[@]}"; do
 done
 
 move_configs
-install_lazyvim
 summary
 
