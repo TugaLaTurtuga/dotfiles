@@ -1,0 +1,61 @@
+[
+    "hyprland",
+    "rofi",
+    "rofimoji",
+    "eww",
+    "awww",
+    "wallust",
+
+    "fprintd",
+    "iwd",
+    "wl-clipboard",
+
+    "tree-sitter",
+    "neovim",
+    "wget",
+
+    "blender",
+    "godot",
+    "krita",
+    "libresprite",
+    "obs",
+
+    "kitty",
+    "fish",
+    "oh-my-posh",
+
+    "librewolf",
+    "pywalfox-native",
+    "nnn",
+    "bluetui",
+    "impala",
+    "iw",
+    "meli",
+    "pass",
+    "passepartui",
+    "numbat",
+    "flameshot",
+
+    "fastfetch",
+    "git",
+    "gh",
+    "codeberg-cli",
+    "openssh",
+    "ffmpeg",
+    "unzip",
+    "playerctl",
+
+    "cargo",
+    "python3",
+    "lua",
+
+    "gh-dash",
+    "tea-dash",
+    "lazygit",
+    "btop",
+    "cursor-cli",
+
+    "steam",
+    "ckan",
+    "prismlauncher"
+]

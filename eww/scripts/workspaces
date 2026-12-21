@@ -1,0 +1,14 @@
+
+#!/usr/bin/env bash
+
+while true; do
+    active=$(hyprctl -j activeworkspace | jq -r '.id')
+
+    jq -cn --argjson active "$active" '
+      [range(1; 10) as $id |
+        {id: $id, active: ($id == $active)}
+      ]'
+
+    sleep 0.3
+done
+

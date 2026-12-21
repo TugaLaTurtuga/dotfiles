@@ -1,0 +1,12 @@
+palette = "dark"
+
+[templates]
+kitty = { template = 'kitty.conf', target = '~/.config/kitty/theme.conf', pywal = true }
+rofi = { template = 'rofi.rasi', target = '~/.config/rofi/theme.rasi', pywal = true }
+eww = { template = 'eww.scss', target = '~/.config/eww/colors.scss', pywal = true }
+pywalfox = { template = 'pywalfox.json', target = '~/.cache/wal/colors.json', pywal = true }
+hyprland = { template = 'hyprland.lua', target = '~/.config/hypr/colors.lua', pywal = true }
+
+[hooks]
+pywalfox = 'command -v pywalfox >/dev/null && pywalfox update'
+hyprland = 'command -v hyprctl >/dev/null && hyprctl reload config-only'

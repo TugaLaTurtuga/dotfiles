@@ -1,0 +1,25 @@
+{
+  "providers": {
+    "colibri": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "qwen3-coder-30b-a3b-colibri",
+          "name": "Qwen3 Coder 30B A3B (Colibri)",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 2095104,
+          "maxTokens": 1047552,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

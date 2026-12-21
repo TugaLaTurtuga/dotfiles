@@ -1,0 +1,24 @@
+
+#!/usr/bin/env bash
+
+commands=(wifi bluetooth mail f pssstui)
+
+if [[ "${ROFI_RETV:-0}" == 1 ]]; then
+    selected="${1:-}"
+
+    # Only permit the commands we explicitly configured.
+    case "$selected" in
+        wifi|bluetooth|mail|f|passtui)
+            kitty --title "$selected" fish -ic \
+                "$selected; exec fish" \
+                >/dev/null 2>&1 &
+            ;;
+    esac
+
+    exit 0
+fi
+
+for cmd in "${commands[@]}"; do
+    printf '%s\0icon\x1futilities-terminal\n' "$cmd"
+done
+

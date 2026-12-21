@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "colibri": {
+      "command": "/home/tlt/Downloads/colibri/c/coli",
+      "args": ["mcp"]
+    }
+  }
+}

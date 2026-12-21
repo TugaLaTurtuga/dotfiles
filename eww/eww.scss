@@ -1,0 +1,53 @@
+@import "colors.scss";
+
+* {
+  all: unset;
+  margin: 0px;
+}
+
+.bar {
+  background-color: $bg;
+  color: $fg;
+  padding: 5px;
+}
+
+.sidestuff slider {
+  all: unset;
+  color: $color4;
+}
+
+.metric scale trough highlight {
+  all: unset;
+  background-color: $color4;
+  color: $fg;
+  border-radius: 0px;
+}
+
+.metric scale trough {
+  all: unset;
+  background-color: $color0;
+  border-radius: 0px;
+  min-height: 100px;
+  min-width: 5px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.label-ram {
+  font-size: large;
+}
+
+.workspaces button:active {
+  background-color: $color4;
+  color: $color0;
+}
+
+.workspaces button {
+  background-color: $color1;
+  color: $fg;
+  padding: 5px;
+}
+
+.workspaces button:hover {
+  color: $color4;
+}

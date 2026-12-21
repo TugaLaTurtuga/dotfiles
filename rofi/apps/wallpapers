@@ -1,0 +1,28 @@
+
+#!/usr/bin/env bash
+
+DIR="$HOME/.config/wallust/wallpapers"
+
+if [[ "${ROFI_RETV:-0}" == 1 ]]; then
+    selected="${1:-}"
+
+    # Rofi passes the filename, so resolve it to a full path.
+    if [[ -f "$DIR/$selected" ]]; then
+        fish -c 'wallpaper "$argv[1]"' -- "$DIR/$selected" \
+            >> "$HOME/rofi-wallpapers-debug.log" 2>&1 &
+    fi
+fi
+
+# Keep the picker open after selecting an image.
+printf '\0keep-open\x1ftrue\n'
+
+find "$DIR" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' \
+       -o -iname '*.png' -o -iname '*.webp' \
+       -o -iname '*.bmp' -o -iname '*.gif' \) \
+    -print0 | sort -z |
+while IFS= read -r -d '' img; do
+    printf '%s\0icon\x1f%s\0info\x1f%s\n' \
+        "$(basename "$img")" "$img" "$img"
+done
+

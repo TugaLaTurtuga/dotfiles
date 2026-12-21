@@ -1,0 +1,31 @@
+* {{
+    selected-normal-foreground:  rgba ( 255, 255, 255, 100 % );
+    foreground:                  rgba ( {foreground.red}, {foreground.green}, {foreground.blue}, 100 % );
+    normal-foreground:           @foreground;
+    alternate-normal-background: rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    red:                         rgba ( {color1.red}, {color1.green}, {color1.blue}, 100 % );
+    selected-urgent-foreground:  rgba ( {color9.red}, {color9.green}, {color9.blue}, 100 % );
+    blue:                        rgba ( {color4.red}, {color4.green}, {color4.blue}, 100 % );
+    urgent-foreground:           rgba ( {color9.red}, {color9.green}, {color9.blue}, 100 % );
+    alternate-urgent-background: rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    active-foreground:           rgba ( {color6.red}, {color6.green}, {color6.blue}, 100 % );
+    lightbg:                     rgba ( {color7.red}, {color7.green}, {color7.blue}, 100 % );
+    selected-active-foreground:  rgba ( {color6.red}, {color6.green}, {color6.blue}, 100 % );
+    alternate-active-background: rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    background:                  rgba ( {background.red}, {background.green}, {background.blue}, 80 % );
+    bordercolor:                 rgba ( {color0.red}, {color0.green}, {color0.blue}, 0 % );
+    alternate-normal-foreground: @foreground;
+    normal-background:           rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    lightfg:                     rgba ( {color8.red}, {color8.green}, {color8.blue}, 100 % );
+    selected-normal-background:  rgba ( {color8.red}, {color8.green}, {color8.blue}, 50 % );
+    border-color:                rgba ( {color7.red}, {color7.green}, {color7.blue}, 20 % );
+    spacing:                     2;
+    separatorcolor:              rgba ( {color8.red}, {color8.green}, {color8.blue}, 50 % );
+    urgent-background:           rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    selected-urgent-background:  rgba ( {color8.red}, {color8.green}, {color8.blue}, 50 % );
+    alternate-urgent-foreground: @urgent-foreground;
+    background-color:            rgba ( 0, 0, 0, 0 % );
+    alternate-active-foreground: @active-foreground;
+    active-background:           rgba ( {color0.red}, {color0.green}, {color0.blue}, 50 % );
+    selected-active-background:  rgba ( {color8.red}, {color8.green}, {color8.blue}, 50 % );
+}}

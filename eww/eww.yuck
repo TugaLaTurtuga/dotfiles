@@ -1,0 +1,72 @@
+( defwidget bar []
+  ( centerbox :orientation "v"
+    (sidestuff)
+    (music)
+    (workspaces)
+  )
+)
+
+(defwidget sidestuff []
+  (box :class "sidestuff" :orientation "v" :space-evenly false :halign "end"
+    (metric :label ""
+            :value {EWW_RAM.used_mem_perc}
+            :onchange "")
+    (metric :label "💾"
+            :value {round((1 - (EWW_DISK["/"].free / EWW_DISK["/"].total)) * 100, 0)}
+            :onchange "")
+    ))
+
+(defwidget workspaces []
+  (box :class "workspaces"
+       :orientation "v"
+       :space-evenly false
+       :halign "center"
+       :spacing 10
+    (for ws in workspaces_data
+      (button :class {ws.active ? "workspace active" : "workspace"}
+              :onclick "hyprctl dispatch workspace ${ws.id}"
+              "${ws.id}"))))
+
+
+(deflisten workspaces_data
+  :initial "[{\"id\":1,\"active\":true}]"
+  "scripts/workspaces")
+
+
+
+(defwidget music []
+  (box :class "music"
+       :orientation "v"
+       :space-evenly false
+       :halign "center"
+    {music != "" ? "🎵${music}" : ""}))
+
+
+(defwidget metric [label value onchange]
+  (box :orientation "v"
+       :class "metric"
+       :space-evenly false
+    (box :class "label" label)
+    (scale :min 0
+           :max 101
+           :active {onchange != ""}
+           :value value
+           :onchange onchange)))
+
+
+(deflisten music :initial ""
+  "playerctl --follow metadata --format '{{ artist }} - {{ title }}' || true")
+
+(defpoll time :interval "10s"
+  "date '+%H:%M %b %d, %Y'")
+
+(defwindow bar
+  :monitor 0
+  :windowtype "dock"
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "20px"
+                      :height "100%"
+                      :anchor "left center")
+  :exclusive true
+  (bar))
