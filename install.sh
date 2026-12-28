@@ -451,15 +451,12 @@ summary() {
 
     echo
     echo "Installed (${#INSTALLED[@]}):"
-    printf '  %s\n' "${INSTALLED[@]}"
 
     echo
     echo "Failed (${#FAILED[@]}):"
-    printf '  %s\n' "${FAILED[@]}"
 
     echo
     echo "Skipped (${#SKIPPED[@]}):"
-    printf '  %s\n' "${SKIPPED[@]}"
 
     echo
     echo "======================================"

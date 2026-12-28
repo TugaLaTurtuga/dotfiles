@@ -1,48 +1,63 @@
 {
   "settings": {
-    "brew_backup_enabled": true,
     "aur_enabled": true,
     "aur_helper_priority": ["paru", "yay"],
     "flatpak_enabled": true,
     "flatpak_remote": "flathub",
     "flatpak_remote_url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
-    "move_configs": true,
     "preserve_existing": true,
     "install_lazyvim": true,
     "lazyvim_url": "https://github.com/LazyVim/starter",
     "config_dir": "~/.config"
   },
 
-  "package_overrides": {
-    "brew": {
-      "obs": "obs",
-      "openssh": "openssh",
-      "codeberg-cli": "tea",
-      "gh": "gh",
-      "neovim": "neovim",
-      "python3": "python",
-      "lua": "lua",
-      "cargo": "rust",
-      "oh-my-posh": "oh-my-posh",
-      "librewolf": "librewolf",
-      "prismlauncher": "prismlauncher"
+  "managers": {
+    "pacman": {
+      "command": "pacman",
+      "install_command": "-S",
+      "flags": ["--needed", "--noconfirm"],
+      "sudo": true,
+      "package_prefix": ""
     }
   },
 
-  "brew": {
-    "casks": {
-      "blender": "blender",
-      "godot": "godot",
-      "krita": "krita",
-      "obs": "obs",
-      "libresprite": "libresprite",
-      "kitty": "kitty",
-      "librewolf": "librewolf",
-      "steam": "steam",
-      "prismlauncher": "prismlauncher"
-    },
-    "cask_flags": ["--cask"]
+  "package_overrides": {
+    "pacman": {
+      "obs": "obs-studio",
+      "gh": "github-cli",
+      "codeberg-cli": "tea",
+      "cargo": "rust",
+      "python3": "python",
+      "tree-sitter": "tree-sitter-cli"
+    }
   },
+
+  "aur": {
+    "packages": [
+      "awww",
+      "pywalfox-native",
+      "oh-my-posh",
+      "librewolf",
+      "passepartui",
+      "cursor-cli",
+      "ckan"
+    ]
+  },
+
+  "flatpak": {
+    "flags": ["--user", "-y"],
+    "applications": {
+      "blender": "org.blender.Blender",
+      "godot": "org.godotengine.Godot",
+      "krita": "org.kde.krita",
+      "obs": "com.obsproject.Studio",
+      "librewolf": "io.gitlab.librewolf-community",
+      "steam": "com.valvesoftware.Steam",
+      "prismlauncher": "org.prismlauncher.PrismLauncher"
+    }
+  },
+
+  "commands": {},
 
   "apps": [
     "hyprland",
@@ -106,4 +121,3 @@
     "prismlauncher"
   ]
 }
-
