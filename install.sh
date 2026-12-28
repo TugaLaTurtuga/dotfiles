@@ -3,14 +3,35 @@
 
 set -uo pipefail
 
+CONFIG_DIR="$HOME/.config"
+NIXA_DIR="$CONFIG_DIR/nixa"
+
+mkdir -p "$CONFIG_DIR"
+
+# If the installer is not already running from ~/.config/nixa,
+# move the repository there and restart from its new location.
+CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ "$CURRENT_DIR" != "$NIXA_DIR" ]]; then
+    if [[ -e "$NIXA_DIR" ]]; then
+        err "Destination already exists: $NIXA_DIR"
+        exit 1
+    fi
+
+    mv "$CURRENT_DIR" "$NIXA_DIR" || {
+        err "Could not move the repository to $NIXA_DIR"
+        exit 1
+    }
+
+    exec bash "$NIXA_DIR/install.sh" "$@"
+fi
+
+APPS_FILE="$NIXA_DIR/apps.json"
+
 # ============================================================
 # Paths and state
 # ============================================================
 
-DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-APPS_FILE="$DOTFILES_DIR/apps.json"
-
-CONFIG_DIR="$HOME/.config"
 
 INSTALLED=()
 FAILED=()
@@ -63,53 +84,19 @@ setting() {
 # ============================================================
 
 detect_pm() {
-    json_array ".settings.manager_priority"
-
-    for manager in "${RESULT[@]}"; do
-        case "$manager" in
-            apt)
-                command -v apt-get &>/dev/null && {
-                    echo "apt"
-                    return
-                }
-                ;;
-            pacman)
-                command -v pacman &>/dev/null && {
-                    echo "pacman"
-                    return
-                }
-                ;;
-            nix)
-                command -v nix &>/dev/null && {
-                    echo "nix"
-                    return
-                }
-                ;;
-            gentoo)
-                command -v emerge &>/dev/null && {
-                    echo "gentoo"
-                    return
-                }
-                ;;
-            brew)
-                command -v brew &>/dev/null && {
-                    echo "brew"
-                    return
-                }
-                ;;
-        esac
-    done
-
-    echo "unknown"
+    if [[ -f /etc/arch-release ]] && command -v pacman &>/dev/null; then
+        echo "pacman"
+    else
+        echo "unknown"
+    fi
 }
 
 PM="$(detect_pm)"
 
-log "Primary package manager: $PM"
-
-PM="$(detect_pm)"
-
-log "Detected package manager: $PM"
+if [[ "$PM" != "pacman" ]]; then
+    err "This installer only supports Arch Linux."
+    exit 1
+fi
 
 # ============================================================
 # Root command helper
@@ -398,8 +385,57 @@ move_configs() {
         fi
 
     done < <(
-        find "$DOTFILES_DIR" -mindepth 1 -maxdepth 1 -print0
+        find "$NIXA_DIR" -mindepth 1 -maxdepth 1 -print0
     )
+}
+
+link_configs() {
+    log "Linking configuration files..."
+
+    shopt -s dotglob nullglob
+
+    for item in "$NIXA_DIR"/*; do
+        [[ -e "$item" ]] || continue
+
+        local name
+        name="$(basename "$item")"
+
+        # Never link installer files or repository metadata.
+        case "$name" in
+            apps.json|install.sh|.git|.gitignore|README.md|LICENSE)
+                continue
+                ;;
+        esac
+
+        local target="$CONFIG_DIR/$name"
+
+        if [[ -L "$target" ]]; then
+            local current
+            current="$(readlink -f "$target" 2>/dev/null || true)"
+
+            if [[ "$current" == "$item" ]]; then
+                ok "$name is already linked"
+                continue
+            fi
+
+            warn "Existing symlink found: $target"
+            continue
+        fi
+
+        if [[ -e "$target" ]]; then
+            warn "Preserving existing configuration: $target"
+            continue
+        fi
+
+        if ln -s "$item" "$target"; then
+            ok "Linked $name"
+        else
+            err "Failed to link $name"
+            FAILED+=("$name")
+        fi
+    done
+
+    shopt -u dotglob nullglob
 }
 
 
@@ -440,6 +476,25 @@ for app in "${APPS[@]}"; do
     install_app "$app"
 done
 
-move_configs
-summary
+# ============================================================
+# Execute
+# ============================================================
 
+main() {
+    json_array ".apps"
+    APPS=("${RESULT[@]}")
+
+    for app in "${APPS[@]}"; do
+        install_app "$app"
+    done
+
+    link_configs
+
+    if [[ "$(setting install_lazyvim)" == "true" ]]; then
+        install_lazyvim
+    fi
+
+    summary
+}
+
+main "$@"
